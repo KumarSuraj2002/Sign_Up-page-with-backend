@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings</title>
+  <link rel="stylesheet" href="dashboard-style.css">
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <h2>My App</h2>
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="profile.html">👤 Profile</a>
+    <a href="settings.html" class="active">⚙️ Settings</a>
+    <a href="#" id="logoutSidebar">🚪 Logout</a>
+  </div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <h1>Settings</h1>
+      <button id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="settings-form">
+      <p><strong>Update Password</strong></p>
+      <input type="password" id="newPassword" placeholder="Enter new password" />
+      <button id="updatePassword">Update</button>
+      <p id="statusMsg" style="color:green;margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <script>
+    const userEmail = localStorage.getItem("userEmail");
+    if (!userEmail) window.location.href = "login.html";
+
+    document.getElementById("updatePassword").addEventListener("click", () => {
+      const newPass = document.getElementById("newPassword").value;
+      if (newPass.length < 3) { alert("Password too short"); return; }
+
+      fetch("/updatePassword", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: userEmail, password: newPass })
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("statusMsg").textContent = data.message;
+        document.getElementById("newPassword").value = "";
+      });
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("userEmail"); window.location.href = "login.html";
+    });
+
+    document.getElementById("logoutSidebar").addEventListener("click", () => {
+      localStorage.removeItem("userEmail"); window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>

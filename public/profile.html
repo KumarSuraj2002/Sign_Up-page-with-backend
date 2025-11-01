@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile</title>
+  <link rel="stylesheet" href="dashboard-style.css">
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <h2>My App</h2>
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="profile.html" class="active">👤 Profile</a>
+    <a href="settings.html">⚙️ Settings</a>
+    <a href="#" id="logoutSidebar">🚪 Logout</a>
+  </div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <h1>Profile: <span id="userName">User</span></h1>
+      <button id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="profile-info">
+      <p><strong>Name:</strong> <span id="profileName"></span></p>
+      <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+      <p><strong>Password:</strong> <span id="profilePassword"></span></p>
+    </div>
+  </div>
+
+  <script>
+    const userEmail = localStorage.getItem("userEmail");
+    if (!userEmail) window.location.href = "login.html";
+
+    fetch("/getUser?email=" + encodeURIComponent(userEmail))
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("userName").textContent = data.name || "User";
+        document.getElementById("profileName").textContent = data.name || "";
+        document.getElementById("profileEmail").textContent = data.email || "";
+        document.getElementById("profilePassword").textContent = data.password || "";
+      });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("userEmail");
+      window.location.href = "login.html";
+    });
+
+    document.getElementById("logoutSidebar").addEventListener("click", () => {
+      localStorage.removeItem("userEmail");
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>
